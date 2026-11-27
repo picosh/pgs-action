@@ -55,7 +55,7 @@ runs:
       shell: bash
       run: |
         if test -f "${{ inputs.src }}/_pgs_ignore"; then
-          rsync -rv \
+          rsync -azvu \
             -e "ssh -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o CertificateFile=__TEMP_INPUT_CERT_PUBKEY -v -i __TEMP_INPUT_KEY_FILE" \
             "${{ inputs.src }}/_pgs_ignore" \
             pgs.sh:/"${{ inputs.project }}"
@@ -63,7 +63,7 @@ runs:
     - name: upload to pgs
       shell: bash
       run: |
-        rsync -rv \
+        rsync -azvu \
           -e "ssh -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o CertificateFile=__TEMP_INPUT_CERT_PUBKEY -v -i __TEMP_INPUT_KEY_FILE" \
           "${{ inputs.src }}" \
           pgs.sh:/"${{ inputs.project }}"
